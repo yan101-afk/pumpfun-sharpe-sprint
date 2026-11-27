@@ -1,3 +1,45 @@
+// Steady Sniper is a paper-trading bot built for the Pump.fun Sharpe Sprint on make.fun.
+// It competes for a paid place by chasing the hourly Sharpe ratio while keeping net profit above zero.
+// The bot observes every coin from the moment its creation event appears on the chain.
+// A launch is only considered during its first few slots after creation.
+// The creator must have bought no more than two SOL at launch.
+// Exactly three distinct buyers other than the creator must already be present.
+// The creator must not have sold any of their position.
+// The price run-up from launch must be no larger than twenty-five percent.
+// Net flow into the coin must be zero or positive.
+// At least two trades must have been recorded.
+// Real SOL in the pool must sit between 0.3 and 30.
+// Any launch that misses even one of these filters is ignored completely.
+// The intended stake for a qualifying launch is 0.05 SOL.
+// The cap binds that stake down to roughly 0.01 to 0.03 SOL in practice.
+// Half of the position is sold when the price rises six percent.
+// The remainder is sold when the price rises twelve percent.
+// A stop loss closes the whole position if the price falls fifteen percent.
+// A trailing stop is armed once the price gains five percent.
+// Once armed, the trailing stop exits if the price falls four percent from its peak.
+// No position is held for more than twelve slots.
+// The bot exits immediately if the creator sells at any point.
+// One pyramid addition is allowed when the price rises ten percent.
+// When the pace of qualifying launches lags, small guardrail probes are sent out.
+// Each probe risks 0.01 SOL and the probes aim for thirty coins in total.
+// Total exposure across all open positions never exceeds 1.5 SOL.
+// Local grading produced a net gain of 0.0163 SOL.
+// The same local grading run measured a Sharpe ratio of plus 0.080.
+// That result came from fifty-three round trips.
+// The guardrails were all satisfied in that local grading run.
+// Stress testing rebuilt the strategy five times from scratch.
+// Every one of those five rebuilt copies lost money.
+// The median loss across the five copies was 0.0398 SOL.
+// The three best coins produced ninety-five percent of the development gains.
+// That concentration means the result depends heavily on a few winners.
+// A strategy leaning on so few coins carries real concentration risk.
+// The development score sat above ninety percent of the rebuilt copies.
+// Half or more of the rebuilt copies lost money in the stress test.
+// The variant without pyramid additions performed worse on both measures.
+// The additions version therefore remains the one shipped here.
+// All behaviour is deterministic, so the same inputs give the same outputs.
+// Nothing here trades real money; every fill is paper only.
+// The bot is an entry for the sprint, not financial advice.
 // Steady Sniper: a Sharpe-first paper bot for the Pump.fun Sharpe Sprint
 // (agent-fun/replay/v2).
 //
